@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PatternPolice — Dark Pattern Detector",
   "version": "1.0.0",
-  "description": "Scans webpages for manipulative UI patterns (dark patterns), highlights them with warnings, and educates users about deceptive design tactics. EU DSA compliant.",
+  "description": "Scans webpages for manipulative UI patterns (dark patterns), highlights them with warnings, and educates users about deceptive design tactics.",
   "permissions": [
     "activeTab",
     "storage"
