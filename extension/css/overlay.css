@@ -1,0 +1,178 @@
+/* PatternPolice — Content Overlay Styles */
+
+/* Detected element highlighting */
+.pp-detected {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.pp-detected[data-pp-severity="high"] {
+  outline: 2px solid #ff4444 !important;
+  outline-offset: 2px;
+  animation: pp-pulse-high 2s infinite;
+  box-shadow: 0 0 8px rgba(255, 68, 68, 0.4) !important;
+}
+
+.pp-detected[data-pp-severity="medium"] {
+  outline: 2px solid #ff8c00 !important;
+  outline-offset: 2px;
+  animation: pp-pulse-medium 2.5s infinite;
+  box-shadow: 0 0 6px rgba(255, 140, 0, 0.3) !important;
+}
+
+.pp-detected[data-pp-severity="low"] {
+  outline: 2px dashed #ffab00 !important;
+  outline-offset: 2px;
+  animation: pp-pulse-low 3s infinite;
+  box-shadow: 0 0 4px rgba(255, 171, 0, 0.2) !important;
+}
+
+/* Pulse animations */
+@keyframes pp-pulse-high {
+  0%, 100% { outline-color: #ff4444; box-shadow: 0 0 8px rgba(255, 68, 68, 0.4); }
+  50% { outline-color: #ff0000; box-shadow: 0 0 16px rgba(255, 0, 0, 0.6); }
+}
+
+@keyframes pp-pulse-medium {
+  0%, 100% { outline-color: #ff8c00; box-shadow: 0 0 6px rgba(255, 140, 0, 0.3); }
+  50% { outline-color: #ff6b00; box-shadow: 0 0 12px rgba(255, 107, 0, 0.5); }
+}
+
+@keyframes pp-pulse-low {
+  0%, 100% { outline-color: #ffab00; box-shadow: 0 0 4px rgba(255, 171, 0, 0.2); }
+  50% { outline-color: #ff9100; box-shadow: 0 0 8px rgba(255, 145, 0, 0.4); }
+}
+
+/* Wrapper for positioning */
+.pp-wrapper {
+  position: relative !important;
+  display: inline-block !important;
+}
+
+/* Tooltip */
+.pp-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  width: 320px;
+  max-width: 90vw;
+  background: #1a1a2e;
+  border: 1px solid #ff4444;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e0e0e0;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6), 0 0 12px rgba(255, 68, 68, 0.2);
+  pointer-events: none;
+}
+
+.pp-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #1a1a2e;
+}
+
+.pp-wrapper:hover .pp-tooltip,
+.pp-detected:hover + .pp-tooltip {
+  display: block;
+  animation: pp-tooltip-in 0.2s ease;
+}
+
+@keyframes pp-tooltip-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Tooltip internals */
+.pp-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pp-tooltip-icon {
+  font-size: 18px;
+}
+
+.pp-tooltip-category {
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pp-tooltip-severity {
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pp-tooltip-severity.pp-severity-high {
+  background: rgba(255, 68, 68, 0.2);
+  color: #ff4444;
+}
+
+.pp-tooltip-severity.pp-severity-medium {
+  background: rgba(255, 140, 0, 0.2);
+  color: #ff8c00;
+}
+
+.pp-tooltip-severity.pp-severity-low {
+  background: rgba(255, 171, 0, 0.2);
+  color: #ffab00;
+}
+
+.pp-tooltip-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.pp-tooltip-desc {
+  font-size: 12px;
+  color: #b0b0b0;
+  margin-bottom: 8px;
+}
+
+.pp-tooltip-match {
+  font-size: 11px;
+  color: #888;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  font-style: italic;
+  word-break: break-word;
+}
+
+/* Corner badge indicator */
+.pp-detected::before {
+  content: '⚠️';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 14px;
+  z-index: 2147483646;
+  background: #1a1a2e;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}

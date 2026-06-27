@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatternPolice</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="pp-popup">
+    <!-- Header -->
+    <header class="pp-header">
+      <div class="pp-logo">
+        <img src="../icons/icon32.png" alt="PatternPolice">
+        <div>
+          <h1>PatternPolice</h1>
+          <span class="pp-subtitle">Dark Pattern Detector</span>
+        </div>
+      </div>
+      <button id="rescanBtn" class="pp-btn-icon" title="Re-scan page">🔄</button>
+    </header>
+
+    <!-- Score Gauge -->
+    <section class="pp-score-section">
+      <div class="pp-gauge">
+        <svg viewBox="0 0 120 120" class="pp-gauge-svg">
+          <circle cx="60" cy="60" r="50" class="pp-gauge-bg"/>
+          <circle cx="60" cy="60" r="50" class="pp-gauge-fill" id="gaugeCircle"/>
+        </svg>
+        <div class="pp-gauge-text">
+          <span class="pp-gauge-value" id="scoreValue">0</span>
+          <span class="pp-gauge-label">Manipulation<br>Score</span>
+        </div>
+      </div>
+      <div class="pp-score-info">
+        <div class="pp-site-name" id="siteName">—</div>
+        <div class="pp-score-desc" id="scoreDesc">Scanning...</div>
+      </div>
+    </section>
+
+    <!-- Pattern Count Summary -->
+    <section class="pp-summary" id="summarySection">
+      <div class="pp-summary-item">
+        <span class="pp-summary-count" id="totalCount">0</span>
+        <span class="pp-summary-label">Patterns Found</span>
+      </div>
+      <div class="pp-summary-item">
+        <span class="pp-summary-count" id="highCount">0</span>
+        <span class="pp-summary-label">High Severity</span>
+      </div>
+      <div class="pp-summary-item">
+        <span class="pp-summary-count" id="categoriesCount">0</span>
+        <span class="pp-summary-label">Categories</span>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="pp-tabs">
+      <button class="pp-tab active" data-tab="patterns">Patterns</button>
+      <button class="pp-tab" data-tab="stats">Weekly Stats</button>
+    </nav>
+
+    <!-- Patterns List -->
+    <section class="pp-panel" id="patternsPanel">
+      <div class="pp-patterns-list" id="patternsList">
+        <div class="pp-empty">No dark patterns detected on this page. 🎉</div>
+      </div>
+    </section>
+
+    <!-- Stats Panel -->
+    <section class="pp-panel pp-hidden" id="statsPanel">
+      <div class="pp-stats-grid">
+        <div class="pp-stat-card">
+          <div class="pp-stat-value" id="weekTotal">0</div>
+          <div class="pp-stat-label">Patterns This Week</div>
+        </div>
+        <div class="pp-stat-card">
+          <div class="pp-stat-value" id="weekScans">0</div>
+          <div class="pp-stat-label">Pages Scanned</div>
+        </div>
+      </div>
+
+      <div class="pp-stats-section">
+        <h3>Top Categories</h3>
+        <div id="topCategories" class="pp-categories-list"></div>
+      </div>
+
+      <div class="pp-stats-section">
+        <h3>Worst Offenders</h3>
+        <div id="worstSites" class="pp-sites-list"></div>
+      </div>
+
+      <div class="pp-stats-section">
+        <h3>7-Day Activity</h3>
+        <div class="pp-chart" id="weekChart"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pp-footer">
+      <span>PatternPolice v1.0</span>
+      <span>🛡️ Protecting your choices</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
